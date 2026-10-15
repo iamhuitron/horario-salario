@@ -38,6 +38,9 @@
   --pill-viernes-bg: #FFE4E6;
   --pill-viernes-text: #9F1239;
   --dot-viernes: #F87171;
+  --pill-sabado-bg: #CFFAFE;
+  --pill-sabado-text: #0E7490;
+  --dot-sabado: #06B6D4;
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -302,6 +305,7 @@ body {
 .status-dot.miercoles { background-color: var(--dot-miercoles); }
 .status-dot.jueves { background-color: var(--dot-jueves); }
 .status-dot.viernes { background-color: var(--dot-viernes); }
+.status-dot.sabado { background-color: var(--dot-sabado); }
 
 .day-subtitle {
   font-size: 11px;
@@ -360,6 +364,7 @@ body {
 .duration-pill.miercoles { background: var(--pill-miercoles-bg); color: var(--pill-miercoles-text); }
 .duration-pill.jueves { background: var(--pill-jueves-bg); color: var(--pill-jueves-text); }
 .duration-pill.viernes { background: var(--pill-viernes-bg); color: var(--pill-viernes-text); }
+.duration-pill.sabado { background: var(--pill-sabado-bg); color: var(--pill-sabado-text); }
 
 .decimal-hint {
   font-family: var(--font-mono);

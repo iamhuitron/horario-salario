@@ -57,6 +57,16 @@ const DEFAULT_SCHEDULE = [
     rate: 60,
     colorClass: "viernes",
     pillLabel: "11 h 45 min"
+  },
+  {
+    id: "sabado",
+    day: "Sábado",
+    subtitle: "Media jornada",
+    entrada: "08:00",
+    salida: "14:00",
+    rate: 60,
+    colorClass: "sabado",
+    pillLabel: "6 horas"
   }
 ];
 
@@ -69,7 +79,7 @@ class ScheduleManager {
 
   loadSavedData() {
     try {
-      const data = localStorage.getItem("horario_salario_data");
+      const data = localStorage.getItem("horario_salario_data_v2");
       return data ? JSON.parse(data) : null;
     } catch (e) {
       return null;
@@ -78,7 +88,7 @@ class ScheduleManager {
 
   saveData() {
     try {
-      localStorage.setItem("horario_salario_data", JSON.stringify(this.schedule));
+      localStorage.setItem("horario_salario_data_v2", JSON.stringify(this.schedule));
     } catch (e) {
       console.warn("Storage not available", e);
     }

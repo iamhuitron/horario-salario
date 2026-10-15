@@ -52,13 +52,14 @@ La interfaz incluye las mismas cápsulas de color pastel que la maqueta de refer
 - 🟣 **Miércoles:** Fondo `#E9D5FF` · Texto `#6B21A8` · Indicador `#C084FC` *(Jornada larga)*
 - 🟠 **Jueves:** Fondo `#FFEDD5` · Texto `#9A3412` · Indicador `#FBBF24` *(Jornada larga)*
 - 🔴 **Viernes:** Fondo `#FFE4E6` · Texto `#9F1239` · Indicador `#F87171` *(Jornada extendida)*
+- 🩵 **Sábado:** Fondo `#CFFAFE` · Texto `#0E7490` · Indicador `#06B6D4` *(Media jornada / Fin de semana)*
 
 ---
 
 ## 🚀 Descarga e Instalación del APK en Android
 
 1. Ve a la sección de **[Releases](https://github.com/iamhuitron/horario-salario/releases)** del repositorio.
-2. Descarga el archivo compilado **`MiHorario-v1.0.1.apk`**.
+2. Descarga el archivo compilado **`MiHorario-v1.0.2.apk`**.
 3. En tu dispositivo Android, abre el archivo descargado.
 4. Si el sistema te lo solicita, autoriza *"Instalar aplicaciones de fuentes desconocidas"*.
 5. ¡Listo! Abre la aplicación **Mi Horario** desde tu cajón de aplicaciones.
