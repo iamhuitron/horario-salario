@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mi Horario - 8 a 6 | Calculadora de Horas y Salario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Main Card Container -->
+    <main class="schedule-card">
+      
+      <!-- Card Header -->
+      <header class="header-section">
+        <h1 class="main-title" id="displayTitle">Mi Horario - 8 a 6</h1>
+        <p class="subtitle" id="displaySubtitle">Horario semanal • 5 días • Octubre 2024</p>
+      </header>
+
+      <!-- Rate Selector & Global Controls -->
+      <section class="controls-bar" aria-label="Controles de Tarifa">
+        <div class="rate-control-group">
+          <label for="globalRateInput" class="control-label">
+            <svg class="icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 6v12"/></svg>
+            Pago por Hora:
+          </label>
+          <div class="rate-input-wrapper">
+            <span class="currency-symbol">$</span>
+            <input type="number" id="globalRateInput" value="60" min="0" step="5" class="rate-number-input">
+            <span class="rate-currency-tag">MXN</span>
+          </div>
+        </div>
+
+        <div class="preset-pills">
+          <button type="button" class="preset-btn active" data-rate="60">$60 / h</button>
+          <button type="button" class="preset-btn" data-rate="80">$80 / h</button>
+          <button type="button" class="preset-btn" data-rate="100">$100 / h</button>
+          <button type="button" class="preset-btn" data-rate="120">$120 / h</button>
+        </div>
+      </section>
+
+      <!-- 6-Column Schedule & Wage Table -->
+      <div class="table-container">
+        <table class="schedule-table" id="scheduleTable">
+          <thead>
+            <tr>
+              <th class="col-day">
+                <div class="th-content">
+                  <svg class="th-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span>DÍA</span>
+                </div>
+              </th>
+              <th class="col-time">
+                <div class="th-content">
+                  <svg class="th-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>ENTRADA</span>
+                </div>
+              </th>
+              <th class="col-time">
+                <div class="th-content">
+                  <svg class="th-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 8 14"/></svg>
+                  <span>SALIDA</span>
+                </div>
+              </th>
+              <th class="col-duration">
+                <div class="th-content">
+                  <svg class="th-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+                  <span>DURACIÓN</span>
+                </div>
+              </th>
+              <th class="col-rate">
+                <div class="th-content">
+                  <svg class="th-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 6v12"/></svg>
+                  <span>PAGO X HORA</span>
+                </div>
+              </th>
+              <th class="col-pay">
+                <div class="th-content">
+                  <svg class="th-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="12" x2="6" y2="12"/><line x1="10" y1="12" x2="18" y2="12"/></svg>
+                  <span>PAGO DEL DÍA</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Rows injected by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Card Sub-Footer from Original Image -->
+      <div class="photo-footer-note">
+        <span id="footerHoursSummary">Total semanal: 44 h 39 min</span>
+        <span class="bullet-separator">•</span>
+        <span>Diseño limpio y organizado</span>
+        <span class="bullet-separator">•</span>
+        <span class="check-icon">✓</span>
+      </div>
+
+      <!-- Weekly Totals & Salary Breakdown Cards -->
+      <section class="totals-dashboard" aria-label="Resumen de Totales">
+        <div class="total-metric-card highlight-card">
+          <div class="metric-header">
+            <span class="metric-tag">Total Semanal (Fórmula Excel)</span>
+            <span class="metric-formula">=SUMA(F2:F6)</span>
+          </div>
+          <div class="metric-main-value" id="totalSalaryDisplay">$2,679.00</div>
+          <p class="metric-explanation" id="calculationBreakdown">
+            44.65 horas × $60.00/h = $2,679.00 MXN
+          </p>
+        </div>
+
+        <div class="metric-split-row">
+          <div class="total-metric-card secondary-card">
+            <span class="metric-label">Total de Horas:</span>
+            <div class="metric-sub-value" id="totalHoursText">44 h 39 min</div>
+            <span class="metric-sub-decimal" id="totalHoursDecimal">44.65 horas decimales</span>
+          </div>
+
+          <div class="total-metric-card secondary-card">
+            <span class="metric-label">Promedio Diario:</span>
+            <div class="metric-sub-value" id="avgDailyHours">8 h 56 min / día</div>
+            <span class="metric-sub-decimal" id="avgDailyPay">$535.80 / día</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Buttons Bar -->
+      <footer class="actions-toolbar">
+        <button type="button" class="action-btn btn-whatsapp" id="btnShareWhatsApp">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.529 1.771.815 2.796.815 3.18 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.766-5.768-5.766zm-7.669 5.766c.001-4.246 3.456-7.701 7.7-7.701 4.245 0 7.699 3.455 7.7 7.701 0 4.246-3.454 7.7-7.7 7.7-1.285 0-2.529-.323-3.633-.938l-4.067 1.066 1.086-3.968c-.686-1.144-1.086-2.454-1.086-3.86zm9.324 2.871c-.139-.07-.822-.406-.949-.453-.127-.047-.22-.07-.313.07-.093.14-.36.453-.441.547-.082.094-.163.105-.302.035-.139-.07-.587-.216-1.119-.69-.413-.369-.692-.825-.773-.965-.082-.14-.009-.215.061-.285.063-.062.139-.163.209-.244.07-.082.093-.14.139-.233.047-.094.024-.175-.011-.245-.035-.07-.313-.755-.429-1.034-.113-.271-.228-.234-.313-.238-.081-.004-.174-.005-.267-.005-.093 0-.244.035-.372.175-.128.14-.488.477-.488 1.163 0 .686.5 1.349.57 1.442.07.094.984 1.502 2.384 2.107.333.144.593.23.796.295.334.106.638.091.879.055.268-.04.822-.336.938-.661.116-.326.116-.605.081-.661-.035-.056-.128-.094-.267-.163z"/></svg>
+          <span>Compartir en WhatsApp</span>
+        </button>
+
+        <button type="button" class="action-btn btn-excel" id="btnExportExcel">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Exportar a Excel (.CSV)</span>
+        </button>
+
+        <button type="button" class="action-btn btn-reset" id="btnResetData" title="Restablecer a valores de la foto">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Valores Originales</span>
+        </button>
+      </footer>
+
+      <!-- Developer Signature & Formulas Info -->
+      <div class="author-credits">
+        <p>Desarrollado por <strong>Miguel Delgado Huitrón</strong> (<code>@iamhuitron</code>)</p>
+        <p class="formula-chips">
+          <span>Col D: <code>=(C2 - B2)*24</code></span>
+          <span>Col F: <code>=D2 * E2</code></span>
+          <span>Total Salario: <code>=SUMA(F2:F6)</code></span>
+        </p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

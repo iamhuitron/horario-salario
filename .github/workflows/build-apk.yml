@@ -1,0 +1,85 @@
+name: Build Android APK & Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    name: 🤖 Compilar APK Android
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: 📥 Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: ☕ Configurar Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'zulu'
+
+      - name: 🐘 Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: 🏗️ Compilar APK Android
+        run: |
+          gradle assembleDebug --stacktrace --no-daemon
+
+      - name: 📦 Preparar APK para distribución
+        run: |
+          mkdir -p release-artifacts
+          cp app/build/outputs/apk/debug/app-debug.apk release-artifacts/MiHorario-v1.0.0.apk
+          ls -lh release-artifacts/
+
+      - name: 📤 Subir APK como Artefacto de GitHub Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiHorario-Android-APK
+          path: release-artifacts/MiHorario-v1.0.0.apk
+          retention-days: 30
+
+      - name: 🚀 Publicar GitHub Release con APK descargable
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        with:
+          tag_name: v1.0.0
+          name: Mi Horario v1.0.0 — Descarga APK Android
+          draft: false
+          prerelease: false
+          files: release-artifacts/MiHorario-v1.0.0.apk
+          body: |
+            ## 📱 Mi Horario - 8 a 6 (Calculadora Semanal de Horas & Salario)
+            
+            ¡Lanzamiento oficial de la aplicación Android en formato APK!
+            
+            ### 📥 Descarga Directa:
+            Descarga el archivo `MiHorario-v1.0.0.apk` adjunto abajo e instálalo en tu teléfono Android.
+            
+            ---
+            
+            ### ✨ Características:
+            - **Tabla Semanal de 6 Columnas**:
+              1. **DÍA**: Lunes a Viernes con insignias de color y estados de jornada.
+              2. **ENTRADA**: Selector interactivo de hora.
+              3. **SALIDA**: Selector interactivo de hora.
+              4. **DURACIÓN**: Cálculo automático en formato amigable (`10 h 26 min`) y decimal (`10.43 hrs`).
+              5. **PAGO X HORA**: Tarifa configurable con presets rápidos ($60, $80, $100, $120).
+              6. **PAGO DEL DÍA**: Cálculo exacto diario (`= Duración * Pago_x_Hora`).
+            - **Fórmulas Integradas de Excel**:
+              - Duración: `=(C2 - B2) * 24`
+              - Pago del día: `=D2 * E2`
+              - Total Horas: `=SUMA(D2:D6)`
+              - Salario Semanal: `=SUMA(F2:F6)`
+            - **Herramientas de Exportación**:
+              - 📲 **WhatsApp 1-Click**: Envía el desglose tabular y el total a tu jefe o nómina.
+              - 📊 **Exportar CSV**: Compatible al 100% con Excel y Google Sheets.
+              - 🔄 **Restablecer**: Vuelve a los valores exactos de la foto en cualquier momento.

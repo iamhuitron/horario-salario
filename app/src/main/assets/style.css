@@ -1,0 +1,681 @@
+/* ==========================================================================
+   MI HORARIO - 8 A 6 | DESIGN SYSTEM & STYLES
+   Exact reproduction of card UI from provided specification + 2 Salary columns
+   ========================================================================== */
+
+:root {
+  --bg-dots: #F8F7F4;
+  --dot-color: #D6D3C8;
+  --card-bg: #FFFFFF;
+  --card-border: #E5E2D8;
+  --text-main: #2C3A4B;
+  --text-muted: #7A8B9E;
+  --text-dim: #94A3B8;
+
+  --th-bg: #E3ECF7;
+  --th-text: #2C3A4B;
+
+  --row-border: #ECEAE3;
+  --row-hover: #F8FAFC;
+
+  /* Day Pill Colors matching image */
+  --pill-lunes-bg: #D8E9F8;
+  --pill-lunes-text: #1E40AF;
+  --dot-lunes: #60A5FA;
+
+  --pill-martes-bg: #D1F4E0;
+  --pill-martes-text: #166534;
+  --dot-martes: #34D399;
+
+  --pill-miercoles-bg: #E9D5FF;
+  --pill-miercoles-text: #6B21A8;
+  --dot-miercoles: #C084FC;
+
+  --pill-jueves-bg: #FFEDD5;
+  --pill-jueves-text: #9A3412;
+  --dot-jueves: #FBBF24;
+
+  --pill-viernes-bg: #FFE4E6;
+  --pill-viernes-text: #9F1239;
+  --dot-viernes: #F87171;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-dots);
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 16px 48px;
+  line-height: 1.5;
+}
+
+.app-wrapper {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   SCHEDULE CARD
+   ========================================================================== */
+.schedule-card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 28px;
+  box-shadow: 0 12px 36px rgba(44, 58, 75, 0.05), 0 2px 8px rgba(0, 0, 0, 0.02);
+  padding: 32px 28px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header */
+.header-section {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.main-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   RATE & PRESETS CONTROLS
+   ========================================================================== */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #F8F9FA;
+  border: 1px solid #EAE8E1;
+  padding: 12px 16px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+.rate-control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rate-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 10px;
+  padding: 4px 8px;
+  transition: border-color 0.2s;
+}
+
+.rate-input-wrapper:focus-within {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.currency-symbol {
+  font-size: 14px;
+  font-weight: 700;
+  color: #10B981;
+  margin-right: 4px;
+}
+
+.rate-number-input {
+  width: 60px;
+  border: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.rate-currency-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-left: 4px;
+  background: #F1F5F9;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.preset-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.preset-btn {
+  background: #FFFFFF;
+  border: 1px solid #D5D9E2;
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.preset-btn:hover {
+  background: #F1F5F9;
+  color: var(--text-main);
+  border-color: #94A3B8;
+}
+
+.preset-btn.active {
+  background: var(--text-main);
+  color: #FFFFFF;
+  border-color: var(--text-main);
+}
+
+/* ==========================================================================
+   SCHEDULE TABLE
+   ========================================================================== */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1.5px solid var(--card-border);
+  background: #FFFFFF;
+  margin-bottom: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+/* Table Header */
+.schedule-table thead tr {
+  background: var(--th-bg);
+}
+
+.schedule-table th {
+  padding: 16px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--th-text);
+  letter-spacing: 0.5px;
+  border-bottom: 1.5px solid #CBD5E1;
+  white-space: nowrap;
+}
+
+.th-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.th-icon {
+  color: #556980;
+}
+
+/* Table Body */
+.schedule-table tbody tr {
+  border-bottom: 1px solid var(--row-border);
+  transition: background-color 0.15s;
+}
+
+.schedule-table tbody tr:hover {
+  background-color: var(--row-hover);
+}
+
+.schedule-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.schedule-table td {
+  padding: 16px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--row-border);
+}
+
+/* Column A: Día */
+.day-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.day-header-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.day-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.lunes { background-color: var(--dot-lunes); }
+.status-dot.martes { background-color: var(--dot-martes); }
+.status-dot.miercoles { background-color: var(--dot-miercoles); }
+.status-dot.jueves { background-color: var(--dot-jueves); }
+.status-dot.viernes { background-color: var(--dot-viernes); }
+
+.day-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Columns B & C: Time Inputs */
+.time-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.time-input {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 6px 8px;
+  width: 90px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.time-input:focus {
+  background: #FFFFFF;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+/* Column D: Duración */
+.duration-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+}
+
+.duration-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.duration-pill.lunes { background: var(--pill-lunes-bg); color: var(--pill-lunes-text); }
+.duration-pill.martes { background: var(--pill-martes-bg); color: var(--pill-martes-text); }
+.duration-pill.miercoles { background: var(--pill-miercoles-bg); color: var(--pill-miercoles-text); }
+.duration-pill.jueves { background: var(--pill-jueves-bg); color: var(--pill-jueves-text); }
+.duration-pill.viernes { background: var(--pill-viernes-bg); color: var(--pill-viernes-text); }
+
+.decimal-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+/* Column E: Pago x Hora */
+.rate-cell-input {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.row-rate-input {
+  width: 65px;
+  padding: 5px 6px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  background: #F8FAFC;
+  outline: none;
+}
+
+.row-rate-input:focus {
+  border-color: #3B82F6;
+  background: #FFFFFF;
+}
+
+/* Column F: Pago del Día */
+.daily-pay-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.daily-pay-amount {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.daily-formula-note {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   PHOTO FOOTER NOTE (exact from image)
+   ========================================================================== */
+.photo-footer-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 14px 0 20px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.bullet-separator {
+  color: #CBD5E1;
+}
+
+.check-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #CBD5E1;
+  border-radius: 50%;
+  font-size: 9px;
+  color: #10B981;
+}
+
+/* ==========================================================================
+   TOTALS DASHBOARD
+   ========================================================================== */
+.totals-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.total-metric-card {
+  border-radius: 18px;
+  padding: 20px 22px;
+}
+
+.highlight-card {
+  background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.metric-tag {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94A3B8;
+}
+
+.metric-formula {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #38BDF8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.metric-main-value {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 800;
+  color: #34D399;
+  letter-spacing: -1px;
+}
+
+.metric-explanation {
+  font-size: 13px;
+  color: #CBD5E1;
+  margin-top: 4px;
+}
+
+.metric-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.secondary-card {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  padding: 16px 18px;
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.metric-sub-value {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.3px;
+}
+
+.metric-sub-decimal {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #64748B;
+  display: block;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   ACTIONS TOOLBAR
+   ========================================================================== */
+.actions-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-whatsapp {
+  background: #10B981;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
+.btn-whatsapp:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+.btn-excel {
+  background: #0284C7;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+}
+
+.btn-excel:hover {
+  background: #0369A1;
+  transform: translateY(-1px);
+}
+
+.btn-reset {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+}
+
+.btn-reset:hover {
+  background: #E2E8F0;
+  color: #1E293B;
+}
+
+/* Author Credits */
+.author-credits {
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid #ECEAE3;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.author-credits strong {
+  color: var(--text-main);
+}
+
+.formula-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.formula-chips span {
+  font-size: 10px;
+  background: #F1F5F9;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: #475569;
+}
+
+.formula-chips code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #0284C7;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS
+   ========================================================================== */
+@media (max-width: 640px) {
+  body {
+    padding: 12px 8px 36px;
+  }
+
+  .schedule-card {
+    padding: 22px 14px 18px;
+    border-radius: 22px;
+  }
+
+  .main-title {
+    font-size: 24px;
+  }
+
+  .controls-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-split-row {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-main-value {
+    font-size: 32px;
+  }
+
+  .schedule-table th,
+  .schedule-table td {
+    padding: 12px 10px;
+  }
+
+  .time-input {
+    width: 78px;
+    font-size: 13px;
+    padding: 5px 6px;
+  }
+}
