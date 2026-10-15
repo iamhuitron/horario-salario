@@ -58,7 +58,7 @@ La interfaz incluye las mismas cápsulas de color pastel que la maqueta de refer
 ## 🚀 Descarga e Instalación del APK en Android
 
 1. Ve a la sección de **[Releases](https://github.com/iamhuitron/horario-salario/releases)** del repositorio.
-2. Descarga el archivo compilado **`MiHorario-v1.0.0.apk`**.
+2. Descarga el archivo compilado **`MiHorario-v1.0.1.apk`**.
 3. En tu dispositivo Android, abre el archivo descargado.
 4. Si el sistema te lo solicita, autoriza *"Instalar aplicaciones de fuentes desconocidas"*.
 5. ¡Listo! Abre la aplicación **Mi Horario** desde tu cajón de aplicaciones.
@@ -67,12 +67,11 @@ La interfaz incluye las mismas cápsulas de color pastel que la maqueta de refer
 
 ## ⚡ Características Principales
 
-1. **Cálculo Reactivo Inmediato:** Modifica cualquier hora de entrada o salida y observa cómo la duración y el pago se actualizan al instante.
-2. **Selector Rápido de Tarifas:** Botones rápidos de 1-clic para `$60`, `$80`, `$100` y `$120` por hora, además de entrada libre personalizada.
-3. **Exportación a Excel / Google Sheets:** Botón dedicado para descargar un archivo `.csv` con todas las 6 columnas y las fórmulas de Excel pre-configuradas.
-4. **Compartir en WhatsApp:** Botón que redacta un resumen ordenado y profesional con el desglose diario y total semanal para enviar al empleador o encargado de nómina.
-5. **Persistencia Local:** Los datos modificados se almacenan automáticamente en el dispositivo sin necesidad de conexión a internet.
-6. **Restablecer:** Opción de volver a los valores iniciales de la foto en un solo clic.
+1. **Edición Directa en Pantalla:** Modifica cualquier campo (hora de entrada, salida o tarifa) directamente desde la tabla de la app en tu celular.
+2. **Botón Calcular:** Presiona el botón principal *"Calcular Horas y Salario"* para procesar las fórmulas matemáticas `(Salida - Entrada) * 24` y `Duración * Pago x Hora` con confirmación háptica y visual inmediata.
+3. **Selector Rápido de Tarifas:** Botones de acceso rápido para `$60`, `$80`, `$100` y `$120` por hora, además de campo numérico libre.
+4. **Botón Restablecer:** Regresa todos los datos a los valores exactos de la foto original en un solo toque.
+5. **Persistencia Local:** Los horarios y tarifas que ingreses se guardan en el dispositivo para que no tengas que volver a capturarlos al abrir la app.
 
 ---
 

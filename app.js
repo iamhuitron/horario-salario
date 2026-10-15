@@ -1,10 +1,10 @@
 /**
- * Mi Horario y Salario - Core Logic
- * Author: Miguel Delgado Huitrón (@iamhuitron)
- * Implements formulas:
- *   Duration: =(C - B) * 24
- *   Daily Wage: = D * E
- *   Weekly Totals: =SUMA(D2:D6), =SUMA(F2:F6)
+ * Mi Horario - 8 a 6 | Control y Calculadora de Horas y Salario
+ * Autor: Miguel Delgado Huitrón (@iamhuitron)
+ * Fórmulas:
+ *   - Duración: =(C2 - B2) * 24
+ *   - Pago del Día: = D2 * E2
+ *   - Totales: =SUMA(D2:D6), =SUMA(F2:F6)
  */
 
 const DEFAULT_SCHEDULE = [
@@ -105,7 +105,7 @@ class ScheduleManager {
     const startMin = this.timeToMinutes(entrada);
     let endMin = this.timeToMinutes(salida);
     
-    // Support overnight shifts
+    // Soporte para turnos que pasan de medianoche
     if (endMin < startMin) {
       endMin += 24 * 60;
     }
@@ -113,7 +113,7 @@ class ScheduleManager {
     const totalMinutes = endMin - startMin;
     const hours = Math.floor(totalMinutes / 60);
     const minutes = totalMinutes % 60;
-    const decimalHours = totalMinutes / 60; // Equivalent to =(C2 - B2) * 24
+    const decimalHours = totalMinutes / 60; // Equivalente a =(C2 - B2) * 24
 
     let formattedText = "";
     if (minutes === 0) {
@@ -200,12 +200,12 @@ class ScheduleManager {
       tbody.appendChild(tr);
     });
 
-    // Update Totals
+    // Actualizar Totales
     const totHours = Math.floor(totalMinutes / 60);
     const totRemainingMin = totalMinutes % 60;
     const weeklyDurationText = `${totHours} h ${totRemainingMin} min`;
 
-    // Totals Dashboard
+    // Dashboard de Totales
     document.getElementById("totalSalaryDisplay").textContent = this.formatCurrency(totalSalary);
     document.getElementById("calculationBreakdown").textContent = 
       `${totalDecimalHours.toFixed(2)} horas × $${this.globalRate.toFixed(2)}/h = ${this.formatCurrency(totalSalary)} MXN`;
@@ -214,7 +214,7 @@ class ScheduleManager {
     document.getElementById("totalHoursDecimal").textContent = `${totalDecimalHours.toFixed(2)} horas decimales`;
     document.getElementById("footerHoursSummary").textContent = `Total semanal: ${weeklyDurationText}`;
 
-    // Averages
+    // Promedios
     const daysCount = this.schedule.length || 1;
     const avgMin = Math.round(totalMinutes / daysCount);
     const avgH = Math.floor(avgMin / 60);
@@ -246,114 +246,67 @@ class ScheduleManager {
   }
 
   attachEventListeners() {
-    // Time & Rate Inputs in Table
+    // Escucha cambios directos en los inputs
     document.querySelectorAll(".entrada-input").forEach(input => {
-      input.onchange = (e) => {
+      input.oninput = (e) => {
         const idx = Number(e.target.dataset.index);
         this.schedule[idx].entrada = e.target.value;
         this.saveData();
+      };
+      input.onchange = () => {
         this.render();
       };
     });
 
     document.querySelectorAll(".salida-input").forEach(input => {
-      input.onchange = (e) => {
+      input.oninput = (e) => {
         const idx = Number(e.target.dataset.index);
         this.schedule[idx].salida = e.target.value;
         this.saveData();
+      };
+      input.onchange = () => {
         this.render();
       };
     });
 
     document.querySelectorAll(".row-rate-input").forEach(input => {
-      input.onchange = (e) => {
+      input.oninput = (e) => {
         const idx = Number(e.target.dataset.index);
         this.schedule[idx].rate = Number(e.target.value) || 0;
         this.saveData();
+      };
+      input.onchange = () => {
         this.render();
       };
     });
   }
 
-  generateReportText() {
-    let report = `📅 *MI HORARIO Y SALARIO SEMANAL*\n`;
-    report += `Horario: 8 a 6 | 5 días trabajados\n`;
-    report += `--------------------------------------\n`;
-
-    let totalHrs = 0;
-    let totalSal = 0;
-
-    this.schedule.forEach(item => {
-      const dur = this.calculateDuration(item.entrada, item.salida);
-      const wage = dur.decimal * item.rate;
-      totalHrs += dur.decimal;
-      totalSal += wage;
-
-      report += `• *${item.day}*: ${item.entrada} a ${item.salida} (${dur.formattedText} / ${dur.decimal.toFixed(2)}h) -> ${this.formatCurrency(wage)}\n`;
+  calculateAndNotify() {
+    // Sincronizar cualquier cambio pendiente en pantalla
+    document.querySelectorAll(".entrada-input").forEach(input => {
+      const idx = Number(input.dataset.index);
+      if (this.schedule[idx]) this.schedule[idx].entrada = input.value;
     });
 
-    report += `--------------------------------------\n`;
-    report += `⏱️ *Total Horas*: ${totalHrs.toFixed(2)} hrs\n`;
-    report += `💵 *Tarifa Promedio*: $${this.globalRate}/h\n`;
-    report += `💰 *SALARIO TOTAL*: ${this.formatCurrency(totalSal)} MXN\n`;
-    report += `\n_Generado automáticamente con Mi Horario (App APK)_`;
+    document.querySelectorAll(".salida-input").forEach(input => {
+      const idx = Number(input.dataset.index);
+      if (this.schedule[idx]) this.schedule[idx].salida = input.value;
+    });
 
-    return report;
-  }
+    document.querySelectorAll(".row-rate-input").forEach(input => {
+      const idx = Number(input.dataset.index);
+      if (this.schedule[idx]) this.schedule[idx].rate = Number(input.value) || 0;
+    });
 
-  shareWhatsApp() {
-    const text = this.generateReportText();
-    this.triggerHaptic();
-
-    if (window.Android && typeof window.Android.shareText === "function") {
-      window.Android.shareText(text);
-    } else if (navigator.share) {
-      navigator.share({
-        title: "Mi Horario y Salario",
-        text: text
-      }).catch(() => {
-        this.openWhatsAppWeb(text);
-      });
-    } else {
-      this.openWhatsAppWeb(text);
+    const globalRateInput = document.getElementById("globalRateInput");
+    if (globalRateInput) {
+      this.globalRate = Number(globalRateInput.value) || 60;
     }
-  }
 
-  openWhatsAppWeb(text) {
-    const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
-    window.open(url, "_blank");
-    this.showFeedback("Reporte listo para WhatsApp");
-  }
-
-  exportExcelCSV() {
-    let csv = "DÍA,ENTRADA,SALIDA,DURACIÓN_HORAS,FORMATO_HORAS,PAGO_X_HORA,PAGO_DEL_DÍA\n";
-    
-    let totalHrs = 0;
-    let totalPay = 0;
-
-    this.schedule.forEach(item => {
-      const dur = this.calculateDuration(item.entrada, item.salida);
-      const pay = dur.decimal * item.rate;
-      totalHrs += dur.decimal;
-      totalPay += pay;
-      csv += `"${item.day}","${item.entrada}","${item.salida}",${dur.decimal.toFixed(2)},"${dur.formattedText}",${item.rate},${pay.toFixed(2)}\n`;
-    });
-
-    csv += `\n"TOTALES","","","${totalHrs.toFixed(2)}","","","${totalPay.toFixed(2)}"\n`;
-    csv += `"FORMULAS EXCEL:","D2=(C2-B2)*24","F2=D2*E2","TOTAL_HORAS==SUMA(D2:D6)","","TOTAL_SALARIO==SUMA(F2:F6)",""\n`;
-
-    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `Mi_Horario_Salario_${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
+    this.saveData();
+    this.render();
     this.triggerHaptic();
-    this.showFeedback("Archivo CSV exportado (abrir en Excel o Sheets)");
+    this.showFeedback("✓ ¡Horas y salario calculados con éxito!");
   }
 
   triggerHaptic() {
@@ -400,7 +353,7 @@ class ScheduleManager {
   }
 
   init() {
-    // Global Rate Input
+    // Input de Pago por Hora Global
     const globalRateInput = document.getElementById("globalRateInput");
     globalRateInput.value = this.globalRate;
     globalRateInput.addEventListener("input", (e) => {
@@ -408,7 +361,7 @@ class ScheduleManager {
       this.setGlobalRate(val);
     });
 
-    // Preset Buttons
+    // Presets rápidos
     document.querySelectorAll(".preset-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const rate = Number(btn.dataset.rate);
@@ -418,16 +371,22 @@ class ScheduleManager {
       });
     });
 
-    // Actions
-    document.getElementById("btnShareWhatsApp").addEventListener("click", () => this.shareWhatsApp());
-    document.getElementById("btnExportExcel").addEventListener("click", () => this.exportExcelCSV());
-    document.getElementById("btnResetData").addEventListener("click", () => this.resetToDefault());
+    // Botones de acción: Solo Calcular y Restablecer
+    const btnCalc = document.getElementById("btnCalculate");
+    if (btnCalc) {
+      btnCalc.addEventListener("click", () => this.calculateAndNotify());
+    }
+
+    const btnReset = document.getElementById("btnResetData");
+    if (btnReset) {
+      btnReset.addEventListener("click", () => this.resetToDefault());
+    }
 
     this.render();
   }
 }
 
-// Start app
+// Iniciar aplicación
 window.addEventListener("DOMContentLoaded", () => {
   new ScheduleManager();
 });

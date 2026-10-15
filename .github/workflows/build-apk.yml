@@ -37,32 +37,32 @@ jobs:
       - name: 📦 Preparar APK para distribución
         run: |
           mkdir -p release-artifacts
-          cp app/build/outputs/apk/debug/app-debug.apk release-artifacts/MiHorario-v1.0.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release-artifacts/MiHorario-v1.0.1.apk
           ls -lh release-artifacts/
 
       - name: 📤 Subir APK como Artefacto de GitHub Actions
         uses: actions/upload-artifact@v4
         with:
           name: MiHorario-Android-APK
-          path: release-artifacts/MiHorario-v1.0.0.apk
+          path: release-artifacts/MiHorario-v1.0.1.apk
           retention-days: 30
 
       - name: 🚀 Publicar GitHub Release con APK descargable
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
         with:
-          tag_name: v1.0.0
-          name: Mi Horario v1.0.0 — Descarga APK Android
+          tag_name: v1.0.1
+          name: Mi Horario v1.0.1 — Descarga APK Android
           draft: false
           prerelease: false
-          files: release-artifacts/MiHorario-v1.0.0.apk
+          files: release-artifacts/MiHorario-v1.0.1.apk
           body: |
             ## 📱 Mi Horario - 8 a 6 (Calculadora Semanal de Horas & Salario)
             
             ¡Lanzamiento oficial de la aplicación Android en formato APK!
             
             ### 📥 Descarga Directa:
-            Descarga el archivo `MiHorario-v1.0.0.apk` adjunto abajo e instálalo en tu teléfono Android.
+            Descarga el archivo `MiHorario-v1.0.1.apk` adjunto abajo e instálalo en tu teléfono Android.
             
             ---
             
