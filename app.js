@@ -73,7 +73,9 @@ const DEFAULT_SCHEDULE = [
 class ScheduleManager {
   constructor() {
     this.schedule = this.loadSavedData() || JSON.parse(JSON.stringify(DEFAULT_SCHEDULE));
-    this.globalRate = 60;
+    const firstRate = this.schedule[0]?.rate ?? 60;
+    const allSame = this.schedule.every((item) => Number(item.rate) === Number(firstRate));
+    this.globalRate = allSame ? Number(firstRate) : null;
     this.init();
   }
 
@@ -102,7 +104,7 @@ class ScheduleManager {
     this.saveData();
     this.render();
     this.triggerHaptic();
-    this.showFeedback("Restablecido a los valores originales de la imagen");
+    this.showFeedback("Restablecido a los valores predeterminados");
   }
 
   timeToMinutes(timeStr) {
@@ -217,8 +219,12 @@ class ScheduleManager {
 
     // Dashboard de Totales
     document.getElementById("totalSalaryDisplay").textContent = this.formatCurrency(totalSalary);
-    document.getElementById("calculationBreakdown").textContent = 
-      `${totalDecimalHours.toFixed(2)} horas × $${this.globalRate.toFixed(2)}/h = ${this.formatCurrency(totalSalary)} MXN`;
+    const uniqueRates = new Set(this.schedule.map((item) => Number(item.rate)));
+    const rateLabel = uniqueRates.size === 1
+      ? `$${Number([...uniqueRates][0]).toFixed(2)}/h`
+      : "tarifa variable";
+    document.getElementById("calculationBreakdown").textContent =
+      `${totalDecimalHours.toFixed(2)} horas × ${rateLabel} = ${this.formatCurrency(totalSalary)} MXN`;
     
     document.getElementById("totalHoursText").textContent = weeklyDurationText;
     document.getElementById("totalHoursDecimal").textContent = `${totalDecimalHours.toFixed(2)} horas decimales`;
@@ -282,7 +288,11 @@ class ScheduleManager {
     document.querySelectorAll(".row-rate-input").forEach(input => {
       input.oninput = (e) => {
         const idx = Number(e.target.dataset.index);
-        this.schedule[idx].rate = Number(e.target.value) || 0;
+        this.schedule[idx].rate = Math.max(0, Number(e.target.value) || 0);
+        const firstRate = this.schedule[0]?.rate ?? 0;
+        this.globalRate = this.schedule.every((item) => Number(item.rate) === Number(firstRate))
+          ? Number(firstRate)
+          : null;
         this.saveData();
       };
       input.onchange = () => {
@@ -309,8 +319,8 @@ class ScheduleManager {
     });
 
     const globalRateInput = document.getElementById("globalRateInput");
-    if (globalRateInput) {
-      this.globalRate = Number(globalRateInput.value) || 60;
+    if (globalRateInput && globalRateInput.value !== "") {
+      this.globalRate = Math.max(0, Number(globalRateInput.value) || 0);
     }
 
     this.saveData();
@@ -358,16 +368,22 @@ class ScheduleManager {
 
     setTimeout(() => {
       toast.style.opacity = "0";
-      setTimeout(() => document.body.removeChild(toast), 200);
+      setTimeout(() => toast.remove(), 200);
     }, 2200);
   }
 
   init() {
     // Input de Pago por Hora Global
     const globalRateInput = document.getElementById("globalRateInput");
-    globalRateInput.value = this.globalRate;
+    if (this.globalRate !== null) {
+      globalRateInput.value = this.globalRate;
+      this.updateActivePresetBtn(this.globalRate);
+    } else {
+      globalRateInput.value = "";
+      this.updateActivePresetBtn(-1);
+    }
     globalRateInput.addEventListener("input", (e) => {
-      const val = Number(e.target.value) || 0;
+      const val = Math.max(0, Number(e.target.value) || 0);
       this.setGlobalRate(val);
     });
 
